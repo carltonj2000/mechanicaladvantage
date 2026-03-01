@@ -1,0 +1,23 @@
+---
+import { imgsA } from "./_images.ts";
+import type { ImageT } from "./_images.ts";
+
+interface Props {
+  imgsIdx: number;
+}
+
+const { imgsIdx } = Astro.props;
+console.log({ imgsIdx });
+export const imgs = imgsA[1];
+---
+
+{
+  imgs.map((img: ImageT) => (
+    <div class="relative">
+      <img src={img.src} alt={img.alt} />
+      <p class="absolute top-1 right-1 bg-indigo-100 bg-opacity-50 p-2 rounded">
+        {img.alt}
+      </p>
+    </div>
+  ))
+}

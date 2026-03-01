@@ -6,9 +6,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "docker:build": "docker build -t mechanicaladvantage_i .",
+    "docker:dev": "docker run --name mechanicaladvantage -d -p 8080:80 mechanicaladvantage_i",
+    "docker:compose:up": "echo docker compose up -d",
+    "docker:compose:restart": "echo docker compose up -d --no-deps mechanicaladvantage_i ."
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@tailwindcss/vite": "^4.2.1",
+    "astro": "^5.17.1",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1",
+    "prettier-plugin-astro": "^0.14.1"
   }
 }

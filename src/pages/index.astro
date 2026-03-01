@@ -1,17 +1,86 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import { imgsA } from "./_images.ts";
+import type { ImageT } from "./_images.ts";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+	<div
+		class="flex flex-col items-center bg-gray-100 max-w-lg mx-auto sm:mt-1 sm:rounded-md sm:shadow-md sm:p-2 text-gray-700"
+	>
+		<h1 class="text-center text-2xl font-semibold mb-4 mt-6">
+			Mechanical Advantage Systems
+		</h1>
+		<p class="text-center">
+			The images below are from the{" "}
+			<a
+				href="https://roperescuetraining.com/raising_5-to-1.php"
+				class="bg-blue-200 underline"
+			>
+				rope rescue training site
+			</a>
+			,{" "}
+			<a href="https://youtu.be/GKWXIHIcF4o" class="bg-blue-200 underline">
+				the counting tension part 1 video
+			</a>
+			and{" "}
+			<a href="https://youtu.be/x1FSdt3_Nlc" class="bg-blue-200 underline">
+				the counting tension part 2 video
+			</a>
+			. Some <a href="https://youtu.be/9L-LJvz-cZM">pulley system rules</a>{" "}
+			are summarized below.
+		</p>
+
+		<ol class="list-decimal ml-5 my-4">
+			<li>Even mechanical advantages (MA) are tied off at the anchor.</li>
+			<li>Odd mechanical advantages are tied off at the load.</li>
+			<li>
+				The last pulley from the anchor to the haul-team is a change of
+				direction. No mechanical advantage.
+			</li>
+			<li>
+				A simple MA pulling on the haul of another simple MA become compounded
+				and multiple the two MA.
+			</li>
+		</ol>
+
+		{
+			imgsA[0].map((img: ImageT) => (
+				<div class="relative">
+					<img src={img.src} alt={img.alt} />
+					<p class="absolute top-1 right-1 bg-indigo-100 bg-opacity-50 p-2 rounded">
+						{img.alt}
+					</p>
+				</div>
+			))
+		}
+		<h2 class="text-center text-xl font-semibold mb-4 mt-6">
+			Images Overflow 1
+		</h2>
+
+		{
+			imgsA[1].map((img: ImageT) => (
+				<div class="relative">
+					<img src={img.src} alt={img.alt} />
+					<p class="absolute top-1 right-1 bg-indigo-100 bg-opacity-50 p-2 rounded">
+						{img.alt}
+					</p>
+				</div>
+			))
+		}
+
+		<h2 class="text-center text-xl font-semibold mb-4 mt-6">
+			Images Overflow 2
+		</h2>
+		{
+			imgsA[2].map((img: ImageT) => (
+				<div class="relative">
+					<img src={img.src} alt={img.alt} />
+					<p class="absolute top-1 right-1 bg-indigo-100 bg-opacity-50 p-2 rounded">
+						{img.alt}
+					</p>
+				</div>
+			))
+		}
+	</div>
+</Layout>
